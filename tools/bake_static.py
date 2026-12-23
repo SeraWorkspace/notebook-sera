@@ -13,6 +13,7 @@ WIDTH_RE = re.compile(r"aspect-ratio:(\d+)/")
 STILL = "<style>*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}</style>"
 PAGE = "<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#fff}</style></head><body>{}</body></html>"
 OUTPUT_TYPES = ("display_data", "execute_result")
+HEAVY = 120_000
 ROOTS = ("methods", "canva", "config", ".")
 
 
@@ -44,13 +45,17 @@ async def snapshot(context, html, settle):
     await page.set_viewport_size({"width": width_of(html), "height": 300})
     await page.set_content(PAGE.replace("{}", still(html)), wait_until="load")
     await page.wait_for_timeout(settle)
-    png = await page.screenshot(full_page=True)
+    shot = await page.screenshot(full_page=True)
+    kind = "png"
+    if len(shot) > HEAVY:
+        shot, kind = await page.screenshot(full_page=True, type="jpeg", quality=80), "jpeg"
     await page.close()
-    return base64.b64encode(png).decode()
+    return kind, base64.b64encode(shot).decode()
 
 
-def baked(html, png):
-    return HIDE + '<img class="sp-static" alt="chart" style="max-width:100%" src="data:image/png;base64,' + png + '">' + html
+def baked(html, picture):
+    kind, data = picture
+    return HIDE + '<img class="sp-static" alt="chart" style="max-width:100%" src="data:image/' + kind + ';base64,' + data + '">' + html
 
 
 async def bake(paths, settle):
