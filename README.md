@@ -35,6 +35,23 @@ pip install seraplot jupyter
 jupyter notebook
 ```
 
+## Static previews
+
+Chart outputs are interactive HTML: many chart methods draw their effect with a script once the chart is on screen.
+GitHub's notebook viewer runs no script and removes the chart frame, so each chart output also carries a picture of
+the finished chart, taken in a headless browser after the methods have drawn. Jupyter, Colab and the documentation
+site hide that picture and show the interactive chart; GitHub shows the picture.
+
+After running a notebook, add or refresh its pictures:
+
+```
+pip install nbformat playwright
+playwright install chromium
+python tools/bake_static.py methods/notebook_annotate_gap.ipynb
+```
+
+Without arguments the script refreshes every notebook of the repository.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
