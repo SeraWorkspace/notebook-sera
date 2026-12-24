@@ -1,10 +1,12 @@
 import argparse
 import asyncio
 import base64
+import io
 import re
 from pathlib import Path
 
 import nbformat
+from PIL import Image, ImageChops
 from playwright.async_api import async_playwright
 
 HIDE = "<style>.sp-static{display:none}</style>"
@@ -13,7 +15,8 @@ WIDTH_RE = re.compile(r"aspect-ratio:(\d+)/")
 STILL = "<style>*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}</style>"
 PAGE = "<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#fff}</style></head><body>{}</body></html>"
 OUTPUT_TYPES = ("display_data", "execute_result")
-HEAVY = 120_000
+LOSSLESS_MAX = 40_000
+MARGIN = 12
 ROOTS = ("methods", "canva", "config", ".")
 
 
@@ -46,16 +49,26 @@ async def snapshot(context, html, settle):
     await page.set_content(PAGE.replace("{}", still(html)), wait_until="load")
     await page.wait_for_timeout(settle)
     shot = await page.screenshot(full_page=True)
-    kind = "png"
-    if len(shot) > HEAVY:
-        shot, kind = await page.screenshot(full_page=True, type="jpeg", quality=80), "jpeg"
     await page.close()
-    return kind, base64.b64encode(shot).decode()
+    return webp(trimmed(Image.open(io.BytesIO(shot)).convert("RGB")))
+
+
+def trimmed(im):
+    box = ImageChops.difference(im, Image.new("RGB", im.size, "white")).getbbox()
+    return im.crop((0, 0, im.width, min(im.height, box[3] + MARGIN))) if box else im
+
+
+def webp(im):
+    out = io.BytesIO()
+    im.save(out, "WEBP", lossless=True, method=6)
+    if out.tell() > LOSSLESS_MAX:
+        out = io.BytesIO()
+        im.save(out, "WEBP", quality=85, method=6)
+    return base64.b64encode(out.getvalue()).decode()
 
 
 def baked(html, picture):
-    kind, data = picture
-    return HIDE + '<img class="sp-static" alt="chart" style="max-width:100%" src="data:image/' + kind + ';base64,' + data + '">' + html
+    return HIDE + '<img class="sp-static" alt="chart" style="max-width:100%" src="data:image/webp;base64,' + picture + '">' + html
 
 
 async def bake(paths, settle):
