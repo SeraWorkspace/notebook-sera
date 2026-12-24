@@ -1,6 +1,24 @@
 # notebook-sera
 
-Jupyter notebooks for [SeraPlot](https://github.com/SeraWorkspace/Sera-workspace).
+Jupyter notebooks for [SeraPlot](https://github.com/SeraWorkspace/Sera-workspace), the Rust charting library for Python, JavaScript, C#, Java and C++: one runnable notebook per chart method (129 of them), plus canvas compositions and configuration recipes. Every notebook opens in Colab.
+
+[![PyPI](https://img.shields.io/pypi/v/seraplot)](https://pypi.org/project/seraplot/) [![Docs](https://img.shields.io/badge/docs-chart%20methods-2b4aa8)](https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SeraWorkspace/notebook-sera/blob/main/methods/notebook_annotate_max.ipynb) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SeraWorkspace/.github/main/profile/assets/code-and-render.png" alt="Ten lines of Python on the left, the interactive 3D bar chart they produce on the right" width="820">
+</p>
+
+```python
+import seraplot as sp
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+chart = sp.line("Monthly revenue", x_labels=months, series=[[42, 55, 49, 63, 71, 84]],
+                series_names=["Revenue"], variant="multi")
+chart = chart.annotate_max().avg_line()
+chart.save("revenue.html")
+```
+
+Each `methods/notebook_<method>.ipynb` shows one chart method like `annotate_max` or `avg_line` on real charts, with the output saved in the notebook. Browse them all from the [chart methods page](https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html), see [every chart type](https://seraworkspace.github.io/Sera-workspace/showcase.html), or ask in [Discussions](https://github.com/SeraWorkspace/Sera-workspace/discussions).
 
 The `methods/notebook_<method>.ipynb` notebooks are loaded by the [SeraPlot documentation](https://seraworkspace.github.io/Sera-workspace/introduction.html): each chart method page offers a "Notebook" button that renders the matching notebook and links to it on GitHub and Colab. Keep that naming pattern when adding a method notebook so the docs pick it up.
 
