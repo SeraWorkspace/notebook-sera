@@ -32,7 +32,7 @@ BAKED_RE = re.compile(r'<style>\.sp-static\{display:none\}</style><img class="sp
 WIDTH_RE = re.compile(r"aspect-ratio:(\d+)/")
 
 OUTPUT_TYPES = frozenset({"display_data", "execute_result"})
-ROOTS = ("methods", "canva", "config", ".")
+ROOTS = ("methods", "canva", "config", "variants")
 DEFAULT_WIDTH = 900
 
 
