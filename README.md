@@ -1,6 +1,6 @@
 # notebook-sera
 
-Jupyter notebooks for [SeraPlot](https://github.com/SeraWorkspace/Sera-workspace), the Rust charting library for Python, JavaScript, C#, Java and C++: one runnable notebook per chart method (129 of them), plus canvas compositions and configuration recipes. Every notebook opens in Colab.
+Jupyter notebooks for [SeraPlot](https://github.com/SeraWorkspace/Sera-workspace), the Rust charting library for Python, JavaScript, C#, Java and C++: one runnable notebook per chart method (129 of them), plus canvas compositions, chart variants and configuration recipes. Every notebook opens in Colab.
 
 [![PyPI](https://img.shields.io/pypi/v/seraplot)](https://pypi.org/project/seraplot/) [![Docs](https://img.shields.io/badge/docs-chart%20methods-2b4aa8)](https://seraworkspace.github.io/Sera-workspace/getting-started/chart-methods.html) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SeraWorkspace/notebook-sera/blob/main/methods/notebook_annotate_max.ipynb) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -25,7 +25,8 @@ The `methods/notebook_<method>.ipynb` notebooks are loaded by the [SeraPlot docu
 | Folder | Content |
 | --- | --- |
 | `methods/` | One notebook per chart method, used by the docs site |
-| `canva/` | Canvas compositions and variant galleries |
+| `canva/` | Canvas compositions |
+| `variants/` | Chart variants and mixed trace styles |
 | `config/` | Saving and loading chart configurations |
 
 ## Running
